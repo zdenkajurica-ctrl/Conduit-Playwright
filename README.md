@@ -1,11 +1,11 @@
 # Conduit App Test Automation Suite
 
-An automated End-to-End (E2E) testing framework for the [Bondar Academy Conduit App](https://github.com/Bondar-Academy/conduit-frontend), built using JavaScript and Playwright. This suite tests a realistic, full-featured Medium.com clone, validating user authentication, global feeds, article creation (CRUD), tags, and favorites.
+An automated End-to-End (E2E) testing framework for the [Bondar Academy Conduit App](https://github.com/Bondar-Academy/conduit-frontend), built using JavaScript and Playwright. This suite tests a realistic, full-featured Medium.com clone, validating user authentication, global feeds, article creation (CRUD), tags, comments and favorites.
 
 ## Key Coverage Areas
 * **Authentication:** User signup, login verification.
 * **Article Management (CRUD):** Creating, reading, updating, and deleting articles via the UI and via API calls.
-* **Social & Interactivity:** Testing global/personal feeds and liking/favoriting articles.
+* **Social & Interactivity:** Testing global/personal feeds, liking/favoriting articles, and posting comments on articles.
 
 ## Tech Stack
 * **Test Runner / Framework:** [Playwright](https://playwright.dev/) (JavaScript)
