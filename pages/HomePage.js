@@ -7,6 +7,7 @@ class HomePage {
         this.feedToggle = this.page.locator('.feed-toggle');
         this.articlePreviewCard = this.page.locator('.article-preview');
         this.tagList = this.page.locator('.sidebar');
+        this.pageLinks = this.page.locator('.pagination .page-item');
     }
 
     async getGlobalFeed() {
@@ -43,9 +44,9 @@ class HomePage {
         const favoriteButton = this.articlePreviewCard.first().locator('.pull-xs-right');
         await expect(favoriteButton).toBeVisible();
 
-        const tags = this.articlePreviewCard.first().locator('.tag-list');
-        if (await tags.count() > 0) {
-            await expect(tags).toBeVisible();
+        const tagItems = this.articlePreviewCard.first().locator('.tag-list li');
+        if (await tagItems.count() > 0) {
+            await expect(tagItems.first()).toBeVisible();
         }
 
         return this.articlePreviewCard.first();

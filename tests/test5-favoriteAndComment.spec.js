@@ -1,16 +1,24 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage, HomePage, NavigationBar, ArticleEditorPage, ArticlePage, ProfilePage } from '../pages';
-import { userData, favoriteArticleData } from '../support/data/data-test.js';
+import { LoginPage, HomePage, NavigationBar, ArticleEditorPage, ArticlePage, ProfilePage } from '../pages/index.js';
+import { userData, favoriteArticleData, commentData } from '../support/data/data-test.js';
 
 
-test.describe('Favorite articles', () => {
+test.describe('Favorite articles and post comments', () => {
 
-    test('Add an article to favorites, then remove it', async ({ page }) => {
+    test.beforeEach(async ({ page }) => {
         const loginPage = new LoginPage(page);
         await loginPage.visit();
         await loginPage.fillEmail(userData.email);
         await loginPage.fillPassword(userData.password);
         await loginPage.submitButton();
+    });
+
+    test('Add an article to favorites, then remove it', async ({ page }) => {
+        // const loginPage = new LoginPage(page);
+        // await loginPage.visit();
+        // await loginPage.fillEmail(userData.email);
+        // await loginPage.fillPassword(userData.password);
+        // await loginPage.submitButton();
 
         const navLinks = new NavigationBar(page);
         await navLinks.navbarAuthenticated(userData.username);
@@ -66,5 +74,17 @@ test.describe('Favorite articles', () => {
         await expect(page.getByText(favoriteArticleData.title, { exact: true })).not.toBeVisible();
 
     });
+
+    test('Post a comment', async ({ page }) => {
+        const homePage = new HomePage(page);
+        await homePage.getGlobalFeed();
+        await homePage.clickFirstArticlePreview();
+        const articlePage = new ArticlePage(page);
+        await articlePage.getTitle();
+        await articlePage.postComment(commentData);
+        await articlePage.getComments();
+        await expect(page.getByText(commentData.comment, { exact: true })).toBeVisible();
+
+    })
 
 });
